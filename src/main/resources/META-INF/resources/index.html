@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What If? The Cookie Island</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23d9a05b'/><circle cx='11' cy='12' r='2.5' fill='%235b3516'/><circle cx='20' cy='10' r='2' fill='%235b3516'/><circle cx='21' cy='19' r='2.7' fill='%235b3516'/><circle cx='12' cy='21' r='2.2' fill='%235b3516'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="country" width="1600" height="896" aria-label="An island by night, with a light for each of its monsters. Drag to look around, scroll to come closer."></canvas>
+<header>
+  <section class="world" id="world0"><h2>Cookie Island</h2><dl></dl><article class="paper" hidden><p>The Daily Crumb, <span></span></p><h3></h3><p></p></article></section>
+  <p id="day" aria-label="Day"><small>Day</small><b>0</b></p>
+  <section class="world" id="world1" hidden><h2>What if</h2><dl></dl><article class="paper" hidden><p>The Daily Crumb, <span></span></p><h3></h3><p></p></article></section>
+</header>
+<footer>
+  <div class="row">
+    <section id="law" aria-label="The house rules, in Java">
+      <form id="models" hidden>
+        <p>A language model can write the rules for you, and print The Daily Crumb. Download one, then say where it is.</p>
+        <p><b>Recommended:</b> <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/UD-IQ4_XS" target="_blank" rel="noopener">Qwen4 35B-A3B, IQ4_XS</a>. 32 GB in two files; keep them in one folder and point to the first.<br><b>For smaller computers:</b> <a href="https://huggingface.co/unsloth/Qwen3-4B-GGUF/blob/main/Qwen3-4B-Q4_K_M.gguf" target="_blank" rel="noopener">Qwen3 4B, Q4_K_M</a>. 2.5 GB.</p>
+        <div><input id="model" type="text" required autocomplete="off" spellcheck="false" placeholder="/path/to/the/model.gguf" aria-label="Path of the model, a GGUF file on this computer"><button>Use this model</button></div>
+      </form>
+      <form id="wishes" hidden><input id="wish" type="text" maxlength="200" autocomplete="off" aria-label="A house rule in plain words"><button id="grant">Write it</button></form>
+      <div class="ideas" role="group" aria-label="Rules to try"></div>
+      <div class="code"><pre id="colors" aria-hidden="true"></pre><textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="The house rules, in Java"></textarea></div>
+    </section>
+    <section id="act">
+      <p id="said" role="status">Baking cookies</p>
+      <div class="buttons"><button id="go" class="main" disabled>What if?</button><button id="again" disabled>Begin again</button><button id="read" hidden>Read the paper</button><button id="plain" aria-expanded="false" aria-controls="models" hidden>Use plain words</button></div>
+      <label>Speed <input id="pace" type="range" min="0" max="5" step="0.25" value="3"> <output id="fast"></output></label>
+      <p id="count"></p>
+    </section>
+    <section id="compared" hidden aria-label="Both islands compared"></section>
+  </div>
+  <p id="legend"></p>
+  <svg id="time" role="group" aria-label="How many of the cookies the luckiest 1% hold, day by day. Pick a day to change what happens from there."></svg>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

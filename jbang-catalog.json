@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "whatif": {
+      "script-ref": "WhatIf.java",
+      "description": "Eight million monsters play for cookies: change the house rules in Java and compare both islands. Quarkus, TornadoVM, Iceberg, jitSQL, jitCast, jitLLM"
+    }
+  },
+  "templates": {}
+}
