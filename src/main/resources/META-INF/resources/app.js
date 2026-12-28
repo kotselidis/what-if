@@ -1,3 +1,8 @@
+{ // as long as a page holds this line, the server stays
+  const hold = () => { new WebSocket(`ws://${location.host}/here`).onclose = () => setTimeout(hold, 1000) }
+  hold()
+}
+
 const $ = id => document.getElementById(id)
 const canvas = $('country'), pen = canvas.getContext('2d', { alpha: false }), code = $('text')
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, mac = /Mac/.test(navigator.platform)
@@ -47,6 +52,7 @@ function arrive(bytes) {
   if (behind) return
   ask()
   requestAnimationFrame(() => {
+    if (next === null) return // the connection was lost meanwhile
     const late = next !== bytes
     pen.putImageData(new ImageData(new Uint8ClampedArray(next), canvas.width, canvas.height), 0, 0)
     next = null; frames++

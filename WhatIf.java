@@ -29,6 +29,8 @@
 //SOURCES src/main/java/demo/whatif/History.java
 //SOURCES src/main/java/demo/whatif/Island.java
 //SOURCES src/main/java/demo/whatif/Law.java
+//SOURCES src/main/java/demo/whatif/HereSocket.java
+//SOURCES src/main/java/demo/whatif/Leave.java
 //SOURCES src/main/java/demo/whatif/Main.java
 //SOURCES src/main/java/demo/whatif/Monsters.java
 //SOURCES src/main/java/demo/whatif/Oracle.java

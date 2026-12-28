@@ -37,6 +37,8 @@ jbang whatif
 
 When it is ready, the terminal says so: open http://localhost:8140. JBang fetches JDK 25 if you do not have it, and everything else comes from Maven Central and GitHub; there is no SDK to install. The first start also downloads the forecasting model, 88 MB, from Hugging Face into `~/.cache/what-if`.
 
+To end it, close the page: a few seconds later the server stops too. Ctrl+C in the terminal works as well, and `KEEP=true` keeps the server running without a page.
+
 Drag to look around, scroll to come closer, and pick a day on the chart to go back to it. History is kept in a temporary folder that can grow to a few gigabytes, and is removed when you stop the demo.
 
 `PORT` changes the port, `STORE` the folder for the downloads, and `GPU_MEMORY` how much memory the GPU may use (20GB).
